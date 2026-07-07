@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxy To-Do List & Dashboard</title>
+    <style>
+        /* ==========================================
+           CSS: กำหนดสไตล์และธีม Galaxy
+           ========================================== */
+        
+        /* การตั้งค่าตัวแปรสำหรับโหมดธรรมดา (Light Mode / Pastel Galaxy) */
+        :root {
+            --bg-image: radial-gradient(circle at 50% 50%, #f3e5f5, #e8eaf6);
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --text-color: #2c3e50;
+            --primary-color: #673ab7;
+            --secondary-color: #3f51b5;
+            --accent-color: #00bcd4;
+            --border-color: #d1c4e9;
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        /* การตั้งค่าตัวแปรสำหรับโหมดมืด (Dark Mode / Deep Space Galaxy) */
+        [data-theme="dark"] {
+            --bg-image: radial-gradient(circle at 50% 50%, #0f0c20, #060411);
+            --card-bg: rgba(20, 16, 45, 0.75);
+            --text-color: #e0e0ff;
+            --primary-color: #9d4edd;
+            --secondary-color: #5a189a;
+            --accent-color: #00f5d4;
+            --border-color: #3c096c;
+            --shadow: 0 8px 32px 0 rgba(157, 78, 221, 0.3);
+        }
+
+        /* รีเซ็ตค่าเริ่มต้นและตั้งค่าพื้นหลังระบบ */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body {
+            background: var(--bg-image);
+            background-attachment: fixed;
+            color: var(--text-color);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ส่วนหัวและปุ่มสลับโหมด */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 2rem;
+            text-shadow: 0 0 10px var(--accent-color);
+        }
+
+        .theme-btn {
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: var(--shadow);
+        }
+
+        /* การจัดวางกล่องเนื้อหา (Responsive Grid) */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        @map (min-width: 992px) {
+            .main-grid {
+                grid-template-columns: 1fr 2fr;
+            }
+        }
+
+        /* สไตล์ของกล่องการ์ดแนว Glassmorphism (กระจกโปร่งแสงสไตล์อวกาศ) */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            border-left: 4px solid var(--accent-color);
+            padding-left: 10px;
+        }
+
+        /* สไตล์ฟอร์มและปุ่ม */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        input, select {
